@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration | Hotel Payment Tracker</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-[#14110F] text-[#F5E6C8]">
+
+    <!-- NAVBAR -->
+
+    <nav class="fixed top-0 left-0 w-full bg-[#1B1714]/95 backdrop-blur-md border-b border-[#403327] z-50">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+
+            <a href="index.html" class="text-2xl font-bold text-[#C8A96A]">
+                HotelPay
+            </a>
+
+            <ul class="flex gap-10">
+
+                <li><a href="index.html">Home</a></li>
+                 <li><a href="registration.html" class="text-[#C8A96A]">Registration</a></li>
+                <li><a href="payments.html">Payments</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="analytics.html">Analytics</a></li>
+                <li><a href="about.html">About</a></li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <!-- PAGE -->
+
+    <!-- Customer Registration -->
+
+<section class="max-w-6xl mx-auto pt-32 pb-20 px-8">
+
+    <h1 id="formTitle" class="text-4xl font-bold mb-10 text-[#C8A96A]">
+        Customer Registration
+    </h1>
+
+    <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- Name -->
+
+            <div>
+
+                <label for="name" class="block mb-2">Customer Name</label>
+
+                <input
+                    id="name"
+                    type="text"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-4 py-3">
+
+            </div>
+
+            <!-- Email -->
+
+            <div>
+
+                <label for="email" class="block mb-2">Email Address</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-4 py-3">
+
+            </div>
+
+            <!-- Phone -->
+
+            <div>
+
+                <label for="phone" class="block mb-2">Mobile Number</label>
+
+                <input
+                    id="phone"
+                    type="tel"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-4 py-3">
+
+            </div>
+
+            <!-- Check-in -->
+
+            <div>
+
+                <label for="checkin" class="block mb-2">Check-in Date</label>
+
+                <input
+                    id="checkin"
+                    type="date"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-4 py-3">
+
+            </div>
+
+            <!-- Gender -->
+
+            <div>
+
+                <label class="block mb-2">Gender</label>
+
+                <div class="flex gap-6 mt-3">
+
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+
+                </div>
+
+            </div>
+
+            <!-- Room -->
+
+            <div>
+
+                <label for="room" class="block mb-2">Room Type</label>
+
+                <select
+                    id="room"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-4 py-3">
+
+                    <option value="">Select Room</option>
+                    <option>Standard</option>
+                    <option>Deluxe</option>
+                    <option>Suite</option>
+
+                </select>
+
+            </div>
+
+            <!-- File -->
+
+            <div class="md:col-span-2">
+
+                <label for="file" class="block mb-2">Government ID Proof</label>
+
+                <input
+                    id="file"
+                    type="file"
+                    class="w-full">
+
+            </div>
+
+            <!-- Address -->
+
+            <div class="md:col-span-2">
+
+                <label for="address" class="block mb-2">Residential Address</label>
+
+                <textarea
+                    id="address"
+                    rows="4"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-4 py-3"></textarea>
+
+            </div>
+
+        </div>
+
+        <button
+            id="registerBtn"
+            class="mt-8 bg-[#C8A96A] text-black px-8 py-3 rounded-xl font-semibold">
+
+            Register Customer
+
+        </button>
+
+    </div>
+
+</section>
+<section class="max-w-6xl mx-auto pb-20 px-8">
+
+    <h2 class="text-3xl font-bold mb-6 text-[#C8A96A]">
+        Registered Customers
+    </h2>
+
+    <div class="overflow-x-auto">
+
+        <table class="w-full border border-[#403327]">
+        <thead class="bg-[#221D19]">
+
+            <tr class="text-center">
+                <th class="px-6 py-4">Customer ID</th>
+                <th class="px-6 py-4">Customer Name</th>
+                <th class="px-6 py-4">Room Type</th>
+                <th class="px-6 py-4">Check-in Date</th>
+                <th class="px-6 py-4">Temporary PIN</th>
+                <th class="px-6 py-4">Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="customerTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    <script src="js/registration.js"></script>
+
+</body>
+
+</html>

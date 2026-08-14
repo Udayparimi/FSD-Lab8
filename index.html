@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Payment Tracker</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-[#14110F] text-[#F5E6C8]">
+
+    <!-- NAVBAR -->
+
+    <nav class="fixed top-0 left-0 w-full bg-[#1B1714]/95 backdrop-blur-md border-b border-[#403327] z-50">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+
+            <a href="index.html" class="text-2xl font-bold text-[#C8A96A]">
+                HotelPay
+            </a>
+
+            <ul class="flex gap-10 font-medium">
+
+                <li>
+                    <a href="index.html" class="text-[#C8A96A]">
+                        Home
+                    </a>
+                </li>
+
+                 <li><a href="registration.html" >Registration</a></li>
+
+                <li>
+                    <a href="payments.html" class="hover:text-[#C8A96A] duration-300">
+                        Payments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="reports.html" class="hover:text-[#C8A96A] duration-300">
+                        Reports
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html" class="hover:text-[#C8A96A] duration-300">
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html" class="hover:text-[#C8A96A] duration-300">
+                        About
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="pt-32 pb-20">
+
+        <div class="max-w-7xl mx-auto px-8">
+
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+                <div>
+
+                    <h1 class="text-6xl font-bold leading-tight">
+
+                        Hotel Payment
+
+                        <span class="text-[#C8A96A]">
+
+                            Tracker
+
+                        </span>
+
+                    </h1>
+
+                    <p class="text-gray-400 text-lg mt-6 leading-8">
+
+                        A modern dashboard to manage hotel payments,
+                        customer information, revenue reports and
+                        booking analytics in one place.
+
+                    </p>
+
+                    <div class="flex gap-5 mt-10">
+
+                        <a href="payments.html"
+                            class="bg-[#C8A96A] text-black px-7 py-4 rounded-xl font-semibold hover:scale-105 duration-300">
+
+                            Manage Payments
+
+                        </a>
+
+                        <a href="reports.html"
+                            class="border border-[#C8A96A] px-7 py-4 rounded-xl hover:bg-[#C8A96A] hover:text-black duration-300">
+
+                            View Reports
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <img src="image/hotel.jpg"
+                        alt="Hotel"
+                        class="rounded-3xl border border-[#403327] shadow-2xl">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="pb-20">
+
+        <div class="max-w-7xl mx-auto px-8">
+
+            <h2 class="text-4xl font-bold text-center mb-14">
+
+                Features
+
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="feature-card bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                    <i class="fa-solid fa-credit-card text-5xl text-[#C8A96A] mb-6"></i>
+
+                    <h3 class="text-2xl font-semibold mb-4">
+
+                        Payment Tracking
+
+                    </h3>
+
+                    <p class="text-gray-400">
+
+                        Track hotel payments, invoices and customer
+                        transactions efficiently.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-card bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                    <i class="fa-solid fa-chart-column text-5xl text-[#C8A96A] mb-6"></i>
+
+                    <h3 class="text-2xl font-semibold mb-4">
+
+                        Revenue Reports
+
+                    </h3>
+
+                    <p class="text-gray-400">
+
+                        Analyze monthly revenue and payment statistics
+                        through a clean dashboard.
+
+                    </p>
+
+                </div>
+
+                <div class="feature-card bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                    <i class="fa-solid fa-hotel text-5xl text-[#C8A96A] mb-6"></i>
+
+                    <h3 class="text-2xl font-semibold mb-4">
+
+                        Hotel Analytics
+
+                    </h3>
+
+                    <p class="text-gray-400">
+
+                        View occupancy, bookings and operational
+                        insights with interactive dashboards.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="pb-20">
+
+        <div class="max-w-7xl mx-auto px-8">
+
+            <div class="grid md:grid-cols-4 gap-8">
+
+                <div class="stat-card bg-[#221D19] border border-[#403327] rounded-2xl p-8 text-center">
+
+                    <h2 class="text-5xl font-bold text-[#C8A96A]">
+
+                        350+
+
+                    </h2>
+
+                    <p class="text-gray-400 mt-4">
+
+                        Customers
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card bg-[#221D19] border border-[#403327] rounded-2xl p-8 text-center">
+
+                    <h2 class="text-5xl font-bold text-[#C8A96A]">
+
+                        ₹15L+
+
+                    </h2>
+
+                    <p class="text-gray-400 mt-4">
+
+                        Revenue
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card bg-[#221D19] border border-[#403327] rounded-2xl p-8 text-center">
+
+                    <h2 class="text-5xl font-bold text-[#C8A96A]">
+
+                        92%
+
+                    </h2>
+
+                    <p class="text-gray-400 mt-4">
+
+                        Occupancy
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card bg-[#221D19] border border-[#403327] rounded-2xl p-8 text-center">
+
+                    <h2 class="text-5xl font-bold text-[#C8A96A]">
+
+                        4.8★
+
+                    </h2>
+
+                    <p class="text-gray-400 mt-4">
+
+                        Guest Rating
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="border-t border-[#403327] py-8 text-center text-gray-500">
+
+        © 2026 Hotel Payment Tracker | Lab 2 Project
+
+    </footer>
+
+</body>
+
+</html>

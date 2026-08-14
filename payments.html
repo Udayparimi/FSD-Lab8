@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payments</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="bg-[#14110F] text-[#F5E6C8]">
+
+    <!-- NAVBAR -->
+
+    <nav class="fixed top-0 left-0 w-full bg-[#1B1714]/90 backdrop-blur-md border-b border-[#403327] z-50">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+
+            <h1 class="text-2xl font-bold text-[#C8A96A]">
+
+                HotelPay
+
+            </h1>
+
+            <ul class="flex gap-10">
+
+                <li><a href="index.html">Home</a></li>
+
+                 <li><a href="registration.html" >Registration</a></li>
+
+                <li><a href="payments.html" class="text-[#C8A96A]">Payments</a></li>
+
+                <li><a href="reports.html">Reports</a></li>
+
+                <li><a href="analytics.html">Analytics</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-8 pt-32 pb-20">
+
+        <!-- PAGE TITLE -->
+
+        <div class="flex justify-between items-center mb-10">
+
+            <div>
+
+                <h1 class="text-4xl font-bold">
+
+                    Payment Dashboard
+
+                </h1>
+
+                <p class="text-gray-400 mt-2">
+
+                    Manage hotel payment records
+
+                </p>
+
+            </div>
+
+            <button id="openModal"
+
+                class="bg-[#C8A96A] text-black px-6 py-3 rounded-xl font-semibold">
+
+                <i class="fa-solid fa-plus mr-2"></i>
+
+                Add Payment
+
+            </button>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="grid md:grid-cols-3 gap-8 mb-12">
+
+            <div class="dashboard-card bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                <i class="fa-solid fa-wallet text-3xl text-[#C8A96A]"></i>
+
+                <h2 class="mt-6 text-gray-400">
+
+                    Total Revenue
+
+                </h2>
+
+                <p class="text-4xl font-bold mt-3">
+
+                    $0  
+                </p>                                        
+
+
+            </div>
+
+            <div class="dashboard-card bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                <i class="fa-solid fa-circle-check text-3xl text-green-400"></i>
+
+                <h2 class="mt-6 text-gray-400">
+
+                    Paid
+
+                </h2>
+
+                <p class="text-4xl font-bold mt-3">
+
+                    0
+
+                </p>
+
+            </div>
+
+            <div class="dashboard-card bg-[#221D19] border border-[#403327] rounded-2xl p-8">
+
+                <i class="fa-solid fa-clock text-3xl text-yellow-400"></i>
+
+                <h2 class="mt-6 text-gray-400">
+
+                    Pending
+
+                </h2>
+
+                <p class="text-4xl font-bold mt-3">
+
+                    0
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="mb-8 space-y-4">
+
+            <input
+                type="text"
+                placeholder="Search Customer..."
+                class="w-full bg-[#221D19] border border-[#403327] rounded-xl px-5 py-4">
+
+            <div class="flex gap-3">
+                <button onclick="filterByStatus('All')" class="bg-[#C8A96A] text-black px-6 py-2 rounded-xl font-semibold hover:bg-[#d9b980]">All</button>
+                <button onclick="filterByStatus('Paid')" class="bg-green-600 text-white px-6 py-2 rounded-xl font-semibold hover:bg-green-700">Paid</button>
+                <button onclick="filterByStatus('Pending')" class="bg-yellow-600 text-white px-6 py-2 rounded-xl font-semibold hover:bg-yellow-700">Pending</button>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="overflow-x-auto rounded-2xl border border-[#403327]">
+
+            <table class="w-full">
+
+                <thead class="bg-[#221D19]">
+
+                    <tr>
+
+                        <th class="p-5 text-left">Customer</th>
+
+                        <th class="p-5 text-left">Room</th>
+
+                        <th class="p-5 text-left">Amount</th>
+
+                        <th class="p-5 text-left">Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="paymentTable">
+                    <tr>
+                        <td colspan="4" class="text-center p-8 text-gray-400">
+                             No payments added yet.
+                         </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- ================= MODAL ================= -->
+
+<div id="paymentModal"
+    class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
+
+    <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-8 w-[95%] max-w-xl">
+
+        <div class="flex justify-between items-center mb-8">
+
+            <h2 id="modalTitle" class="text-3xl font-bold">
+              Add Payment
+            </h2>
+            <button id="closeModal">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+
+        </div>
+
+        <div class="space-y-5">
+
+            <div>
+
+                <label class="block mb-2">
+                    Customer Name
+                </label>
+
+                <input
+                    id="customer"
+                    type="text"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-5 py-4"
+                    placeholder="Enter Customer">
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2">
+                    Room Number
+                </label>
+
+                <input
+                    id="room"
+                    type="number"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-5 py-4"
+                    placeholder="Enter Room">
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2">
+                    Amount
+                </label>
+
+                <input
+                    id="amount"
+                    type="number"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-5 py-4"
+                    placeholder="Enter Amount">
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2">
+                    Payment Date
+                </label>
+
+                <input
+                    id="paymentDate"
+                    type="date"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-5 py-4">
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2">
+                    Status
+                </label>
+
+                <select
+                    id="status"
+                    class="w-full bg-[#14110F] border border-[#403327] rounded-xl px-5 py-4">
+
+                    <option>Paid</option>
+                    <option>Pending</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="flex justify-end gap-4 mt-8">
+
+            <button
+                id="cancelBtn"
+                class="border border-[#C8A96A] px-6 py-3 rounded-xl">
+
+                Cancel
+
+            </button>
+
+            <button
+                id="saveDraft"
+                class="bg-[#C8A96A] text-black px-6 py-3 rounded-xl font-semibold">
+
+                Add Payment
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/payments.js"></script>
+
+
+</body>
+
+</html>
