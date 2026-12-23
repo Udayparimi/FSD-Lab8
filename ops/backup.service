@@ -1,0 +1,17 @@
+[Unit]
+Description=Encrypted FSD-Lab8 data snapshot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=app-backup
+WorkingDirectory=/srv/FSD-Lab8
+EnvironmentFile=/etc/FSD-Lab8/backup.env
+ExecStart=/srv/FSD-Lab8/.venv/bin/python ops/backup.py create
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+TimeoutStartSec=10min

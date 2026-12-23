@@ -1,127 +1,49 @@
-# Hotel Payment Tracker
+# HotelPay · Lab 8 · Receipt delivery
 
-Lightweight hotel staff dashboard for customer registration, payment
-management, reports and analytics. This repo includes a static
-frontend (HTML/CSS/JS) and a small Express backend (MongoDB + Nodemailer)
-that provides REST APIs and optional email sending.
+**Can a receptionist record a payment without depending on an email provider?** This version adds optional test notifications to the guest and payment workflow. The ledger works with email disabled.
 
-## Quick Start
+<a href="docs/review/desktop.webp"><img width="75%" src="docs/review/desktop.webp" alt="Guest ledger with paid and pending sample transactions"></a> <a href="docs/review/mobile.webp"><img width="22%" src="docs/review/mobile.webp" alt="Guest ledger with paid and pending sample transactions on a phone"></a>
 
-- Open the frontend: open `index.html` in a browser for a local static
-  demo (no build step required).
-- To run the backend API (optional):
+*Fictional payment records in a local browser demo · [Desktop](docs/review/desktop.webp) · [Mobile](docs/review/mobile.webp)*
 
-```powershell
+## How it works
+
+Express serves the static UI and routes JSON requests to MongoDB. Registration and payment handlers can invoke Nodemailer for an explicitly configured test inbox.
+
+**Collected revenue** includes Paid rows only. **Pending** is the outstanding balance. **Billed** is the sum of the two. This project records payments and does not process money.
+
+**Related coursework** · [React with Vite](https://github.com/Udayparimi/FSD-Lab08/tree/codex/local-hotel-demo) · [Next.js App Router](https://github.com/Udayparimi/FSD-Lab9-10/tree/codex/local-hotel-demo). Each version includes its own backend. Occupancy is a placeholder wherever shown. The ledger has no room inventory feed.
+
+## Run locally
+
+Use Node.js 24, npm and a local MongoDB 8 instance on loopback. Start with a **fresh, dedicated database**. The commands use a POSIX shell from the repository root. On PowerShell, set the same variables in the API process environment. The example URI contains no credentials.
+
+```sh
 cd backend
-npm install
-cp .env.example .env   # or create .env with the variables below
-npm run dev
+npm ci
+export MONGO_URI=mongodb://127.0.0.1:27017/review_fsd_lab8
+export ENABLE_EMAIL=false
+npm start
 ```
 
-The API defaults to `http://localhost:5000`.
+Open `http://127.0.0.1:5000/payments.html`. Express serves the existing HTML and JavaScript directly. A separate frontend dev server is unnecessary.
 
-## Features
+## Try it and verify
 
-- Customer registration with generated customer code and PIN
-- Payment CRUD (Create, Read, Update, Delete)
-- Search and filter payments
-- Dynamic reports and analytics (monthly revenue, counts)
-- Optional receipt and welcome emails via SMTP
+1. Open Payments. Record ₹600 as Paid and ₹350 as Pending for two fictional guests.
+2. Check ₹950 billed and ₹600 collected. Select Pending. The matching balance should be ₹350 and collected revenue should be zero.
+3. Clear filters. Search for a missing guest to check the empty state, then restore the full ledger.
 
-## Tech Stack
+### Optional email exercise
 
-- Frontend: HTML5, CSS3, JavaScript (ES6)
-- Backend: Node.js, Express, Mongoose (MongoDB)
-- Email: Nodemailer
+Email is disabled by default. For an isolated test only, set `ENABLE_EMAIL=true` and `TEST_MAIL_TO` to the one permitted demo inbox. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASS` on the backend using a test provider. Match the provider’s TLS settings. Keep credentials out of Git and the browser. Use synthetic guest addresses only. Leave delivery off during normal demonstrations.
 
-## Environment (backend/.env)
+## Access and recovery
 
-Create `backend/.env` with the following variables (example):
+Use synthetic data on loopback. Development access is unauthenticated. The private HTTPS configuration supports a single trusted operator. Keep the database private. Follow the [operations guide](OPERATIONS.md) for HTTPS, secret separation, encrypted archives, restore drills and an optional backup timer. Run `python ops/test_backup.py` after installing the recovery dependencies. No live service or backup schedule is enabled by this repository.
 
-```
-MONGO_URI=mongodb://localhost:27017/hotel_payment_tracker
-PORT=5000
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your-smtp-user
-SMTP_PASS=your-smtp-password
-MAIL_FROM="Hotel <noreply@example.com>"
-```
+**Next step** · Add delivery-state tests with a local mail sink before considering an outbound service.
 
-If SMTP credentials are omitted the API will still run but skip sending
-emails.
+### Media and license
 
-## API Summary
-
-- Registrations: `/api/registrations`
-  - `GET /` list, `GET /:id` retrieve, `POST /` create (sends welcome
-    email), `PUT /:id` update, `DELETE /:id` delete, `POST /:id/resend-welcome`
-
-- Payments: `/api/payments`
-  - `GET /` list, `GET /:id` retrieve, `POST /` create (sends receipt if
-    status is `Paid`), `PUT /:id` update (sends receipt when status becomes
-    `Paid`), `DELETE /:id`, `POST /:id/send-receipt`
-
-Notes: The backend attempts to look up a registration by `name` when
-sending receipts to determine the recipient email.
-
-## Project Structure
-
-```text
-hotel-payment-tracker/
-├── backend/             # Express API (server.js, routes, models)
-├── css/
-├── image/
-├── js/                  # frontend scripts: payments.js, registration.js
-├── index.html
-├── registration.html
-├── payments.html
-├── reports.html
-├── analytics.html
-├── about.html
-└── README.md
-```
-
-## Development Tips
-
-- Frontend uses `fetch()` to call the API. If you change the backend
-  port, update the `API_URL` constant used in the frontend `js/*.js` files.
-- To test email functionality locally, configure an SMTP test account
-  (Mailtrap, Ethereal) or use Gmail with an App Password.
-
-## Contributing
-
-Contributions are welcome. Open an issue or submit a pull request with a
-clear description of the change.
-
-## License
-
-This project is provided for educational use. Add a license file if you
-want to publish it under a specific license.
-
-## Email
-
-Outbound mail is off by default. Only use a test SMTP inbox and synthetic guest addresses. Set `TEST_MAIL_TO` to the only permitted test inbox and `ENABLE_EMAIL=true` explicitly to enable the SMTP integration. The server omits temporary PINs and document names.
-
-## Local development boundary
-
-This is a single-user demo. Use synthetic data. The API binds to 127.0.0.1, limits request sizes, rejects unrecognized origins and disables response caching. Start the backend and open http://127.0.0.1:5000/ for the bundled UI. Do not serve the repository root as a static site.
-
-Do not expose this API through a public tunnel. An origin check does not authenticate users. Keep credentials in an untracked environment file.
-
-## Payment totals
-
-Use the search box on the payments page to narrow the table. **Download totals** writes counts and amounts by payment status to a CSV, excluding booking details and guest names. Use sample data only.
-
-## Private operator mode
-
-This project is for one trusted operator. Local development is loopback-only and uses demo data. Never expose development servers to the network.
-
-For a private installation use Node 24 and set NODE_ENV=production, SITE_ORIGIN (exact HTTPS origin without a trailing slash), MONGO_URI (dedicated storage) and OPERATOR_KEY (at least 32 random URL-safe characters) at runtime on the backend. Keep secrets out of client builds, source control, logs and screenshots.
-
-Require authentication at an HTTPS reverse proxy on the same host for every page and API. Replace any incoming X-Operator-Key with the server-side key after authenticating, send Host 127.0.0.1 to Express and preserve Origin. Disable caching and keep the backend on loopback. Forward the whole site to Express. Verify denied and authorized access before loading records. This is a record tracker, not a payment processor.
-
-## Offline styling
-
-The bundled utilities.css contains Tailwind CSS 3.4.19 (MIT license in the file) and original SVG line icons. No third-party script or web font is required. When adding utility classes, rebuild the Tailwind section with the Tailwind CLI using the content glob `./*.html,./js/*.js,./summary.js` and preserve the license and icon rules.
+The screenshots show this project running locally. The bundled utilities include Tailwind CSS 3.4.19 under MIT with its notice in the CSS and original line icons. Dependencies retain their own licenses. No standalone project license is included. Ask the author before redistribution.

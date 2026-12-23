@@ -10,3 +10,11 @@ node_modules/
 *.key
 dist/
 .next/
+*.enc
+*.pfx
+*.p12
+*.dump
+*.bak
+__pycache__/
+.venv/
+ops/private/
