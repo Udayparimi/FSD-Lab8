@@ -1,3 +1,8 @@
+function escapeText(value) {
+    return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
 // =============================================================
 // HTML email templates — kept visually close to the dashboard's
 // dark/gold theme (#1c1710 background, #C8A96A gold accent).
@@ -21,21 +26,19 @@ function wrapper(title, bodyHtml) {
     </div>`;
 }
 
-function registrationEmail({ name, customerCode, pin, room, checkin }) {
+function registrationEmail({ name, customerCode, room, checkin }) {
     const html = wrapper(
-        `Welcome, ${name}!`,
+        `Welcome, ${escapeText(name)}!`,
         `
         <p>Your registration is confirmed. Here are your details:</p>
         <table style="width:100%;border-collapse:collapse;margin:16px 0;">
-            <tr><td style="padding:6px 0;color:#9c9184;">Customer ID</td><td style="padding:6px 0;font-weight:bold;">${customerCode}</td></tr>
-            <tr><td style="padding:6px 0;color:#9c9184;">Temporary PIN</td><td style="padding:6px 0;font-weight:bold;">${pin}</td></tr>
-            <tr><td style="padding:6px 0;color:#9c9184;">Room</td><td style="padding:6px 0;">${room}</td></tr>
-            <tr><td style="padding:6px 0;color:#9c9184;">Check-in</td><td style="padding:6px 0;">${checkin}</td></tr>
+            <tr><td style="padding:6px 0;color:#9c9184;">Customer ID</td><td style="padding:6px 0;font-weight:bold;">${escapeText(customerCode)}</td></tr>
+            <tr><td style="padding:6px 0;color:#9c9184;">Room</td><td style="padding:6px 0;">${escapeText(room)}</td></tr>
+            <tr><td style="padding:6px 0;color:#9c9184;">Check-in</td><td style="padding:6px 0;">${escapeText(checkin)}</td></tr>
         </table>
-        <p style="color:#9c9184;font-size:13px;">Keep your PIN private — front desk staff will never ask for it over email.</p>
         `
     );
-    const text = `Welcome, ${name}! Customer ID: ${customerCode}, PIN: ${pin}, Room: ${room}, Check-in: ${checkin}`;
+    const text = `Welcome, ${escapeText(name)}! Customer ID: ${escapeText(customerCode)}, Room: ${escapeText(room)}, Check-in: ${escapeText(checkin)}`;
     return { html, text };
 }
 
@@ -47,17 +50,17 @@ function paymentReceiptEmail({ customer, room, amount, paymentDate, status }) {
     const html = wrapper(
         status === "Paid" ? "Payment Received" : "Payment Recorded",
         `
-        <p>Hi ${customer}, here is your payment summary:</p>
+        <p>Hi ${escapeText(customer)}, here is your payment summary:</p>
         <table style="width:100%;border-collapse:collapse;margin:16px 0;">
-            <tr><td style="padding:6px 0;color:#9c9184;">Room</td><td style="padding:6px 0;">${room}</td></tr>
+            <tr><td style="padding:6px 0;color:#9c9184;">Room</td><td style="padding:6px 0;">${escapeText(room)}</td></tr>
             <tr><td style="padding:6px 0;color:#9c9184;">Amount</td><td style="padding:6px 0;font-weight:bold;">${formattedAmount}</td></tr>
             <tr><td style="padding:6px 0;color:#9c9184;">Payment Date</td><td style="padding:6px 0;">${formattedDate}</td></tr>
-            <tr><td style="padding:6px 0;color:#9c9184;">Status</td><td style="padding:6px 0;font-weight:bold;color:${statusColor};">${status}</td></tr>
+            <tr><td style="padding:6px 0;color:#9c9184;">Status</td><td style="padding:6px 0;font-weight:bold;color:${statusColor};">${escapeText(status)}</td></tr>
         </table>
         <p style="color:#9c9184;font-size:13px;">Thank you for staying with us.</p>
         `
     );
-    const text = `Payment for ${customer} — Room ${room}, Amount ${formattedAmount}, Date ${formattedDate}, Status ${status}`;
+    const text = `Payment for ${escapeText(customer)} — Room ${escapeText(room)}, Amount ${formattedAmount}, Date ${formattedDate}, Status ${escapeText(status)}`;
     return { html, text };
 }
 

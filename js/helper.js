@@ -2,7 +2,7 @@
 // Helper Functions for Reports and Analytics
 // =============================
 
-const API_URL = "http://localhost:5000/api/payments";
+const API_URL = "/api/payments";
 
 let payments = [];
 
@@ -15,7 +15,7 @@ async function getPayments() {
 
 async function calculateTotalRevenue() {
     const payments = await getPayments();
-    return payments.reduce((sum, p) => sum + parseFloat(p.amount || 0), 0);
+    return payments.filter(p => p.status === "Paid").reduce((sum, p) => sum + Number(p.amount || 0), 0);
 }
 
 async function calculatePaidCount() {
@@ -69,7 +69,7 @@ async function getMonthlyRevenue() {
                 };
             }
 
-            monthlyData[key].revenue += parseFloat(payment.amount || 0);
+            if (payment.status === "Paid") monthlyData[key].revenue += parseFloat(payment.amount || 0);
             if (payment.status === 'Paid') {
                 monthlyData[key].paid++;
             } else {
@@ -232,7 +232,7 @@ async function updateAnalyticsPage() {
                     const activityItem = document.createElement('div');
                     activityItem.className = 'flex justify-between border-b border-[#403327] pb-4';
                     activityItem.innerHTML = `
-                        <span>Room ${payment.room} - ${payment.customer}</span>
+                        <span>Payment recorded</span>
                         <span class="${statusColor}">${formatCurrencyFull(payment.amount)}</span>
                     `;
                     recentActivityContainer.appendChild(activityItem);

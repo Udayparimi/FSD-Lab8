@@ -170,7 +170,11 @@
 
         <div class="overflow-x-auto rounded-2xl border border-[#403327]">
 
-            <table class="w-full">
+            <aside aria-label="Filtered payment summary" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;background:#172c2b;color:#ecfff9;border-radius:12px;margin:12px 0">
+  <output id="ledgerSummary" aria-live="polite"></output>
+  <button id="saveSummary" type="button" style="background:#c5eadb;color:#17372d;font-weight:600;padding:9px 16px;border:0;border-radius:8px;cursor:pointer">Download totals</button>
+</aside>
+<table class="w-full">
 
                 <thead class="bg-[#221D19]">
 
@@ -324,6 +328,7 @@
 <script src="js/payments.js"></script>
 
 
+<script src="summary.js"></script>
 </body>
 
 </html>

@@ -39,7 +39,7 @@ router.post("/", async (req, res, next) => {
         const { html, text } = registrationEmail({
             name: saved.name,
             customerCode: saved.customerCode,
-            pin: saved.pin,
+
             room: saved.room,
             checkin: saved.checkin ? new Date(saved.checkin).toLocaleDateString("en-IN") : "",
         });
@@ -65,7 +65,7 @@ router.post("/:id/resend-welcome", async (req, res, next) => {
         const { html, text } = registrationEmail({
             name: registration.name,
             customerCode: registration.customerCode,
-            pin: registration.pin,
+
             room: registration.room,
             checkin: registration.checkin
                 ? new Date(registration.checkin).toLocaleDateString("en-IN")
@@ -78,7 +78,7 @@ router.post("/:id/resend-welcome", async (req, res, next) => {
             text,
         });
 
-        res.json({ message: result.skipped ? "Email skipped" : "Email sent", ...result });
+        res.json({ message: result.skipped ? "Email skipped" : "Email sent" });
     } catch (err) {
         next(err);
     }

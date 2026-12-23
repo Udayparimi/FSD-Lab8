@@ -3,7 +3,7 @@
 // Customer Registration — now backed by MongoDB via /api/registrations
 // ================================
 
-const API_URL = "http://localhost:5000/api/registrations";
+const API_URL = "/api/registrations";
 
 // Elements
 const registerBtn = document.getElementById("registerBtn");
@@ -15,23 +15,20 @@ const emailInput = document.getElementById("email");
 const phoneInput = document.getElementById("phone");
 const checkinInput = document.getElementById("checkin");
 const roomInput = document.getElementById("room");
-const fileInput = document.getElementById("file");
 const addressInput = document.getElementById("address");
 
 let customers = [];
 let editingId = null;
 
 // -------------------------------
-// Generate Customer ID / PIN (display-only, kept from the original UX)
+
 // -------------------------------
 
 const generateCustomerId = () => {
     return "CUS" + Math.floor(1000 + Math.random() * 9000);
 };
 
-const generatePin = () => {
-    return Math.floor(100000 + Math.random() * 900000).toString();
-};
+
 
 function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, c => ({
@@ -61,7 +58,7 @@ const displayCustomers = () => {
     if (customers.length === 0) {
         table.innerHTML = `
             <tr>
-                <td colspan="6" class="text-center p-8 text-gray-400">
+                <td colspan="5" class="text-center p-8 text-gray-400">
                     No customers registered yet.
                 </td>
             </tr>
@@ -77,15 +74,7 @@ const displayCustomers = () => {
                 <td class="px-6 py-4">${escapeHtml(customer.name)}</td>
                 <td class="px-6 py-4">${escapeHtml(customer.room)}</td>
                 <td class="px-6 py-4">${checkinDate}</td>
-                <td class="px-6 py-4">
-                    <span id="pin-${index}">••••••</span>
-                    <button
-                        onclick="toggleCustomerPin(${index})"
-                        aria-label="Show or hide temporary PIN"
-                        class="ml-3 text-[#C8A96A] hover:text-yellow-300 transition">
-                        <i class="fa-solid fa-eye"></i>
-                    </button>
-                </td>
+                
                 <td class="px-6 py-4">
                     <div class="flex items-center justify-center gap-3">
                         <button class="text-[#C8A96A] hover:text-white text-sm" onclick="editCustomer('${customer._id}')">
@@ -103,16 +92,7 @@ const displayCustomers = () => {
     table.innerHTML = rows.join('');
 };
 
-const toggleCustomerPin = (index) => {
-    const span = document.getElementById(`pin-${index}`);
-    if (!span) return;
 
-    if (span.innerText === "••••••") {
-        span.innerText = customers[index].pin;
-    } else {
-        span.innerText = "••••••";
-    }
-};
 
 // -------------------------------
 // Edit Customer
@@ -217,10 +197,7 @@ const registerCustomer = async () => {
         return;
     }
 
-    if (!editingId && fileInput.files.length === 0) {
-        alert("Upload Government ID");
-        return;
-    }
+    
 
     if (address === "") {
         alert("Enter Address");
@@ -240,11 +217,7 @@ const registerCustomer = async () => {
             address
         };
 
-        // File contents aren't uploaded (no multer/file storage on the
-        // backend) — only the filename is recorded, same as the original.
-        if (fileInput.files.length > 0) {
-            payload.file = fileInput.files[0].name;
-        }
+        
 
         let response;
         if (editingId) {
@@ -255,7 +228,6 @@ const registerCustomer = async () => {
             });
         } else {
             payload.customerCode = generateCustomerId();
-            payload.pin = generatePin();
 
             response = await fetch(API_URL, {
                 method: "POST",
@@ -278,7 +250,6 @@ const registerCustomer = async () => {
         checkinInput.value = "";
         roomInput.value = "";
         addressInput.value = "";
-        fileInput.value = "";
         document.querySelectorAll('input[name="gender"]').forEach(r => r.checked = false);
 
         editingId = null;
@@ -306,6 +277,5 @@ registerBtn.addEventListener("click", registerCustomer);
 
 fetchCustomers();
 
-window.toggleCustomerPin = toggleCustomerPin;
 window.editCustomer = editCustomer;
 window.deleteCustomer = deleteCustomer;

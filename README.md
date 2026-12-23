@@ -100,3 +100,16 @@ clear description of the change.
 This project is provided for educational use. Add a license file if you
 want to publish it under a specific license.
 
+## Email
+
+Outbound mail is off by default. Only use a test SMTP inbox and synthetic guest addresses. Set `TEST_MAIL_TO` to the only permitted test inbox and `ENABLE_EMAIL=true` explicitly to enable the SMTP integration. The server omits temporary PINs and document names.
+
+## Local development boundary
+
+This is a single-user demo. Use synthetic data. The API binds to 127.0.0.1, limits request sizes, rejects unrecognized origins and disables response caching. Start the backend and open http://127.0.0.1:5000/ for the bundled UI. Do not serve the repository root as a static site.
+
+Do not expose this API through a public tunnel. An origin check does not authenticate users. Keep credentials in an untracked environment file.
+
+## Payment totals
+
+Use the search box on the payments page to narrow the table. **Download totals** writes counts and amounts by payment status to a CSV, excluding booking details and guest names. Use sample data only.

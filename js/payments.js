@@ -2,7 +2,7 @@
 // Hotel Payment Tracker
 // Complete CRUD against MongoDB via REST API
 // =============================
-const API_URL = "http://localhost:5000/api/payments";
+const API_URL = "/api/payments";
 // Modal Elements
 const modal = document.getElementById("paymentModal");
 const openModal = document.getElementById("openModal");
@@ -41,7 +41,7 @@ function escapeHtml(str) {
 }
 
 function updateSummaryCards() {
-    const totalRevenue = payments.reduce((sum, p) => sum + parseFloat(p.amount || 0), 0);
+    const totalRevenue = payments.filter(p => p.status === "Paid").reduce((sum, p) => sum + Number(p.amount || 0), 0);
     const paidCount = payments.filter(p => p.status === "Paid").length;
     const pendingCount = payments.filter(p => p.status === "Pending").length;
 
@@ -115,9 +115,12 @@ cancelBtn.addEventListener("click", hideModal);
 // FIX: previously rebuilt paymentTable.innerHTML on every single loop
 // iteration (O(n^2) reflow) and inserted raw, unescaped user text.
 // Now builds an array of rows and writes innerHTML once, with escaping.
-function displayPayments(paymentsToDisplay = null) {
+let activeStatus = "All";
+function displayPayments() {
 
-    const displayList = paymentsToDisplay || payments;
+    const term = (searchInput?.value || "").trim().toLowerCase();
+    const displayList = payments.filter(p => (activeStatus === "All" || p.status === activeStatus)
+        && String(p.customer).toLowerCase().includes(term));
 
     if (displayList.length === 0) {
         paymentTable.innerHTML = `
@@ -218,32 +221,13 @@ async function deletePayment(id) {
 // Search Payments
 // =============================
 
-function searchPayments() {
-    const searchTerm = searchInput.value.toLowerCase();
-    if (searchTerm === "") {
-        displayPayments();
-        return;
-    }
-
-    const filtered = payments.filter(p =>
-        p.customer.toLowerCase().includes(searchTerm)
-    );
-    displayPayments(filtered);
-}
+function searchPayments() { displayPayments(); }
 
 // =============================
 // Filter by Status
 // =============================
 
-function filterByStatus(selectedStatus) {
-    if (selectedStatus === "All") {
-        displayPayments();
-        return;
-    }
-
-    const filtered = payments.filter(p => p.status === selectedStatus);
-    displayPayments(filtered);
-}
+function filterByStatus(selectedStatus) { activeStatus = selectedStatus; displayPayments(); }
 
 // =============================
 // Add or Update Payment
@@ -253,7 +237,7 @@ saveBtn.addEventListener("click", async () => {
     if (
         customer.value === "" ||
         room.value === "" ||
-        amount.value === "" ||
+        !Number.isFinite(Number(amount.value)) || Number(amount.value) <= 0 ||
         paymentDate.value === ""
     ) {
         alert("Please fill all fields.");

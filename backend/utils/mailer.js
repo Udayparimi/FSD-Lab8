@@ -23,7 +23,7 @@ const {
     MAIL_FROM,
 } = process.env;
 
-const isConfigured = Boolean(SMTP_USER && SMTP_PASS);
+const isConfigured = process.env.ENABLE_EMAIL === "true" && Boolean(SMTP_USER && SMTP_PASS && process.env.TEST_MAIL_TO);
 
 let transporter = null;
 
@@ -50,28 +50,24 @@ if (isConfigured) {
  */
 async function sendMail({ to, subject, html, text }) {
     if (!isConfigured) {
-        console.warn(`⚠️  Skipped email to ${to} ("${subject}") — SMTP not configured.`);
         return { skipped: true };
     }
 
-    if (!to) {
-        console.warn(`⚠️  Skipped email ("${subject}") — no recipient address.`);
+    if (to !== process.env.TEST_MAIL_TO || typeof to !== "string" || !/^[^@,;<>\s]+@[^@,;<>\s]+$/.test(to)) {
         return { skipped: true };
     }
 
     try {
-        const info = await transporter.sendMail({
+        await transporter.sendMail({
             from: MAIL_FROM || `"Hotel Payment Tracker" <${SMTP_USER}>`,
             to,
             subject,
             text: text || undefined,
             html,
         });
-        console.log(`✅ Email sent to ${to}: ${info.messageId}`);
-        return { skipped: false, messageId: info.messageId };
-    } catch (err) {
-        console.error(`❌ Failed to send email to ${to}:`, err.message);
-        return { skipped: true, error: err.message };
+        return { skipped: false };
+    } catch {
+        return { skipped: true };
     }
 }
 

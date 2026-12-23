@@ -5,14 +5,12 @@ const Registration = require("../models/Registration");
 const { sendMail } = require("../utils/mailer");
 const { paymentReceiptEmail } = require("../utils/emailTemplates");
 
-// Payments don't store an email address directly, so look one up from
-// the matching registration (matched by customer name, case-insensitive).
+// Skip ambiguous registrations. Never infer a recipient from a partial match.
 async function resolveCustomerEmail(customerName) {
-    if (!customerName) return null;
-    const match = await Registration.findOne({
-        name: new RegExp(`^${customerName.trim()}$`, "i"),
-    }).sort({ createdAt: -1 });
-    return match ? match.email : null;
+    if (typeof customerName !== "string" || !customerName.trim()) return null;
+    const registrations = await Registration.find({ name: customerName.trim() })
+        .collation({ locale: "en", strength: 2 }).select("email").limit(2);
+    return registrations.length === 1 ? registrations[0].email : null;
 }
 
 async function emailReceiptIfPaid(payment) {
@@ -20,7 +18,7 @@ async function emailReceiptIfPaid(payment) {
 
     const email = await resolveCustomerEmail(payment.customer);
     if (!email) {
-        console.warn(`⚠️  No registration email found for customer "${payment.customer}" — receipt not sent.`);
+        console.warn("Receipt skipped.");
         return;
     }
 
@@ -71,7 +69,7 @@ router.post("/", async (req, res, next) => {
         res.status(201).json(savedPayment);
 
         // Fire-and-forget, best-effort — never blocks/fails the response.
-        emailReceiptIfPaid(savedPayment);
+        emailReceiptIfPaid(savedPayment).catch(() => console.warn("Receipt skipped."));
     } catch (err) {
         next(err);
     }
@@ -93,7 +91,7 @@ router.put("/:id", async (req, res, next) => {
         res.json(updatedPayment);
 
         // Fire-and-forget, best-effort — never blocks/fails the response.
-        emailReceiptIfPaid(updatedPayment);
+        emailReceiptIfPaid(updatedPayment).catch(() => console.warn("Receipt skipped."));
     } catch (err) {
         next(err);
     }
@@ -110,7 +108,7 @@ router.post("/:id/send-receipt", async (req, res, next) => {
         const email = await resolveCustomerEmail(payment.customer);
         if (!email) {
             return res.status(404).json({
-                message: `No registration email found for customer "${payment.customer}"`,
+                message: "No matching test recipient",
             });
         }
 

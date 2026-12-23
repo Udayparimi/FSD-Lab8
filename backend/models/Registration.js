@@ -6,10 +6,7 @@ const registrationSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-        pin: {
-            type: String,
-            required: true
-        },
+
         name: {
             type: String,
             required: true
@@ -35,15 +32,17 @@ const registrationSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-        file: {
-            type: String
-        },
+
         address: {
             type: String,
             required: true
         }
     },
-    { timestamps: true }
+    { timestamps: true, toJSON: { transform(_doc, data) {
+        delete data.pin;
+        delete data.file;
+        return data;
+    } } }
 );
 
 module.exports = mongoose.model("Registration", registrationSchema);
