@@ -27,6 +27,11 @@
     }
     const count = totals.Paid[0] + totals.Pending[0];
     download.disabled = !count;
+    const ready = !body.querySelector('[role="alert"]') && !/loading/i.test(body.textContent);
+    for (const [id, cents] of [["paidValue", totals.Paid[1]], ["openValue", totals.Pending[1]],
+                              ["billValue", totals.Paid[1] + totals.Pending[1]]]) {
+      document.getElementById(id).textContent = ready ? format.format(cents / 100) : "—";
+    }
     document.querySelector("#ledgerSummary").textContent = count
       ? count + " records  ·  Collected " + format.format(totals.Paid[1] / 100) +
         "  ·  Pending " + format.format(totals.Pending[1] / 100)

@@ -57,6 +57,9 @@ for (const folder of ["css", "js", "image"]) {
 for (const page of ["index", "registration", "payments", "analytics", "reports", "about"]) {
     app.get("/" + page + ".html", (_req, res) => res.sendFile(path.join(ui, page + ".html")));
 }
+for (const asset of ["ledger.css", "summary.js"]) {
+    app.get("/" + asset, (_req, res) => res.sendFile(path.join(ui, asset)));
+}
 app.get("/", (_req, res) => res.redirect("/index.html"));
 
 const paymentRoutes = require("./routes/paymentsRoutes");
