@@ -6,9 +6,17 @@ const cors = require("cors");
 
 const app = express();
 
-// This lab has no multi-user authorization. Only serve it on the local machine.
+// Production trusts only a local reverse proxy that authenticates the operator.
+const production = process.env.NODE_ENV === "production";
+const operatorKey = process.env.OPERATOR_KEY;
+const siteOrigin = process.env.SITE_ORIGIN;
+if (production && (!operatorKey || !/^[A-Za-z0-9_-]{32,}$/.test(operatorKey) ||
+    !siteOrigin?.startsWith("https://") || new URL(siteOrigin).origin !== siteOrigin ||
+    !process.env.MONGO_URI?.trim())) {
+  throw new Error("Configure OPERATOR_KEY, HTTPS SITE_ORIGIN and MONGO_URI before startup.");
+}
 app.disable("x-powered-by");
-const allowedOrigins = new Set(
+const allowedOrigins = new Set(production ? [siteOrigin] :
   [Number(process.env.PORT || 5000), 3000, 4173, 5173, 5500, 8000, 8080].flatMap(port =>
     ["localhost", "127.0.0.1"].map(host => 'http://' + host + ':' + port))
 );
@@ -16,9 +24,13 @@ app.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   res.set("X-Content-Type-Options", "nosniff");
   const origin = req.get("origin");
+  if (production && (req.get("x-operator-key") !== operatorKey ||
+      (!["GET", "HEAD"].includes(req.method) && origin !== siteOrigin))) {
+    return res.status(403).json({ message: "Operator access required." });
+  }
   if (!["localhost", "127.0.0.1"].includes(req.hostname) ||
       (origin && !allowedOrigins.has(origin))) {
-    return res.status(403).json({ message: "Use the local development server." });
+    return res.status(403).json({ message: "Invalid host or origin." });
   }
   if (["POST", "PUT", "PATCH"].includes(req.method) && !req.is("application/json")) {
     return res.status(415).json({ message: "Send a JSON request." });
@@ -33,6 +45,9 @@ app.use((err, _req, res, _next) => {
 app.use((req, res, next) => {
   if (["POST", "PUT", "PATCH"].includes(req.method)) {
     const body = req.body;
+    if (body && ("pin" in body || "idProof" in body)) {
+      return res.status(400).json({ message: "Identity credentials cannot be stored." });
+    }
     if (!body || Array.isArray(body) || Object.keys(body).length === 0 ||
         Object.entries(body).some(([key, value]) =>
           !/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key) ||
@@ -60,7 +75,7 @@ for (const page of ["index", "registration", "payments", "analytics", "reports",
 for (const asset of ["ledger.css", "summary.js"]) {
     app.get("/" + asset, (_req, res) => res.sendFile(path.join(ui, asset)));
 }
-app.get("/", (_req, res) => res.redirect("/index.html"));
+app.get("/", (_req, res) => res.sendFile(path.join(ui, "index.html")));
 
 const paymentRoutes = require("./routes/paymentsRoutes");
 const registrationRoutes = require("./routes/registrationRoutes");

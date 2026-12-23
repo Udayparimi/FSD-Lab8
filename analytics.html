@@ -9,13 +9,7 @@
 
     <title>Analytics | Hotel Payment Tracker</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="css/utilities.css">
 
     <link rel="stylesheet" href="css/style.css">
 
@@ -55,161 +49,14 @@
 
     </nav>
 
-    <section class="max-w-7xl mx-auto pt-32 pb-20 px-8">
-
-        <div class="mb-12">
-
-            <h1 class="text-4xl font-bold">
-
-                Analytics Dashboard
-
-            </h1>
-
-            <p class="text-gray-400 mt-2">
-
-                Performance overview of hotel operations
-
-            </p>
-
-        </div>
-
-        <!-- KPI CARDS -->
-
-        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-12">
-
-            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
-
-                <i class="fa-solid fa-hotel text-4xl text-[#C8A96A]"></i>
-
-                <p class="mt-5 text-gray-400">Paid Payments</p>
-
-                <h2 id="analyticsPaid" class="text-4xl font-bold mt-2">0</h2>
-
-            </div>
-
-            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
-
-                <i class="fa-solid fa-calendar-check text-4xl text-blue-400"></i>
-
-                <p class="mt-5 text-gray-400">Pending Payments</p>
-
-                <h2 id="analyticsPending" class="text-4xl font-bold mt-2">0</h2>
-
-            </div>
-
-            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
-
-                <i class="fa-solid fa-indian-rupee-sign text-4xl text-green-400"></i>
-
-                <p class="mt-5 text-gray-400">Revenue</p>
-
-                <h2 id="analyticsRevenue" class="text-4xl font-bold mt-2">₹0</h2>
-
-            </div>
-
-            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-6">
-
-                <i class="fa-solid fa-star text-4xl text-yellow-400"></i>
-
-                <p class="mt-5 text-gray-400">Customers</p>
-
-                <h2 id="analyticsCustomers" class="text-4xl font-bold mt-2">0</h2>
-
-            </div>
-
-        </div>
-
-        <!-- ANALYTICS GRID -->
-
-        <div class="grid lg:grid-cols-2 gap-10">
-
-            <!-- REVENUE GRAPH -->
-
-            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-8">
-
-                <h2 class="text-2xl font-semibold mb-8">
-
-                    Monthly Revenue
-
-                </h2>
-
-                <div id="monthlyRevenueChart" class="flex items-end justify-between h-64">
-
-                </div>
-
-            </div>
-
-            <!-- OCCUPANCY -->
-
-            <div class="bg-[#221D19] border border-[#403327] rounded-2xl p-8">
-
-                <h2 class="text-2xl font-semibold mb-8">
-
-                    Room Occupancy
-
-                </h2>
-
-                <div class="space-y-6">
-
-                    <div>
-
-                        <div class="flex justify-between mb-2">
-                            <span>Occupied</span>
-                            <span id="occupiedPercentage">0%</span>
-                        </div>
-
-                        <div class="w-full bg-[#2D2622] rounded-full h-4">
-
-                            <div id="occupiedProgress" class="bg-green-500 h-5 rounded-full" style="width:0%"></div>
-
-                        </div>
-
-                    </div>
-
-                    <div>
-
-                        <div class="flex justify-between mb-2">
-                            <span>Available</span>
-                           <span id="availablePercentage">0%</span>
-                        </div>
-
-                        <div class="w-full bg-[#2D2622] rounded-full h-4">
-
-                            <div id="availableProgress" class="bg-blue-500 h-5 rounded-full" style="width:0%"></div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- RECENT ACTIVITY -->
-
-        <div class="mt-12 bg-[#221D19] border border-[#403327] rounded-2xl p-8">
-
-            <h2 class="text-2xl font-semibold mb-8">
-
-                Recent Activity
-
-            </h2>
-
-            <div id="recentActivityContainer" class="space-y-5">
-
-            </div>
-
-        </div>
-
-    </section>
-
+    <main class="statement">
+      <h1>Payment analytics</h1>
+      <p>Private ledger · Values reflect one snapshot of the payment service.</p>
+      <section id="statement" data-view="analytics" aria-live="polite">
+        <p>Loading payments…</p>
+        <noscript>Enable JavaScript to calculate balances.</noscript>
+      </section>
+    </main>
     <script src="js/helper.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', updateAnalyticsPage);
-    </script>
-
 </body>
-
 </html>

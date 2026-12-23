@@ -7,7 +7,7 @@ const { registrationEmail } = require("../utils/emailTemplates");
 // GET all registrations
 router.get("/", async (req, res, next) => {
     try {
-        const registrations = await Registration.find().sort({ createdAt: -1 });
+        const registrations = await Registration.find().select("-pin -idProof").sort({ createdAt: -1 });
         res.json(registrations);
     } catch (err) {
         next(err);
@@ -17,7 +17,7 @@ router.get("/", async (req, res, next) => {
 // GET single registration by id
 router.get("/:id", async (req, res, next) => {
     try {
-        const registration = await Registration.findById(req.params.id);
+        const registration = await Registration.findById(req.params.id).select("-pin -idProof");
         if (!registration) {
             return res.status(404).json({ message: "Registration not found" });
         }
@@ -57,7 +57,7 @@ router.post("/", async (req, res, next) => {
 // POST /:id/resend-welcome — manually re-send the welcome email
 router.post("/:id/resend-welcome", async (req, res, next) => {
     try {
-        const registration = await Registration.findById(req.params.id);
+        const registration = await Registration.findById(req.params.id).select("-pin -idProof");
         if (!registration) {
             return res.status(404).json({ message: "Registration not found" });
         }
@@ -90,7 +90,7 @@ router.put("/:id", async (req, res, next) => {
         const updated = await Registration.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true, runValidators: true }
+            { returnDocument: "after", runValidators: true, projection: { pin: 0, idProof: 0 } }
         );
 
         if (!updated) {

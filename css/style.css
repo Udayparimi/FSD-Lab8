@@ -130,3 +130,30 @@ Responsive
     }
 
 }
+/* Account statement */
+.statement { max-width: 1120px; margin: auto; padding: 122px 22px 70px; color: #fff3df; font: 16px/1.55 system-ui,sans-serif; }
+.statement h1 { font-size: clamp(32px,5vw,54px); letter-spacing: -.04em; line-height: 1.1; margin: 12px 0; font-weight: 650; }
+.statement h2 { margin-top: 32px; font-size: 22px; font-weight: 600; }
+.statement p,.statement dt { color: #cfc2b4; margin: 8px 0 18px; }
+.statement a,.statement button { color: #181811; background: #c5eadb; display: inline-block; padding: 10px 16px; border-radius: 7px; font-weight: 650; }
+.statement dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 12px; margin: 28px 0; }
+.statement dl div { border: 1px solid #544639; background: #211c18; border-radius: 12px; padding: 18px; }
+.statement dd { font-size: 24px; letter-spacing: -.03em; font-weight: 650; overflow-wrap: anywhere; }
+.statement dl div:first-child dd { color: #a2e7c9; }
+.statement dl div:nth-child(2) dd { color: #ffca79; }
+.statement label { display: grid; grid-template-columns: 6em 1fr 4.5em; align-items: center; gap: 10px; margin-block: 10px; }
+.statement progress { width: 100%; accent-color: #a2e7c9; }
+.statement-scroll { overflow: auto; margin-top: 32px; }
+.statement table { text-align: left; width: 100%; border-collapse: collapse; white-space: nowrap; }
+.statement caption { text-align: left; font-size: 21px; font-weight: 600; margin-bottom: 10px; }
+.statement th,.statement td { text-align: right; padding: 15px 12px; border-bottom: 1px solid #494137; font-variant-numeric: tabular-nums; }
+.statement th { color: #e2c690; background: #26211c; }
+.statement :is(th,td):first-child { text-align: left; }
+@media(max-width:900px) {
+ body nav.fixed>div { display: block; padding: 10px 16px; }
+ body nav.fixed ul,.navbar .nav-links { display:flex; flex-wrap:wrap; gap: 4px 16px; font-size:14px; margin: 6px 0; }
+ body nav.fixed ul a { display:inline-block; padding: 3px 0; }
+ body nav.fixed { position:static; }
+ body nav.fixed ~ section:first-of-type,.statement { padding-top: 32px; }
+ .navbar { align-items:flex-start; flex-direction:column; }
+}
